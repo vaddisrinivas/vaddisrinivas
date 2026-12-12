@@ -5,13 +5,16 @@ on:
     - cron: '0 9 * * *'  # daily at 9am UTC
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Fetch merged PRs and update README
         run: |
